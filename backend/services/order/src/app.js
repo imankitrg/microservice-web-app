@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const connectDB = require('./config/db');
+const ORDERROTES = require('./routes/orderRoutes')
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.get('/', (req, res) => {
         message: 'Hello from Order Service'
     });
 });
+
+app.use('/api', ORDERROTES)
 
 // Database connection
 const initializeApp = async () => {
