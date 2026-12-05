@@ -3,7 +3,7 @@ require('dotenv').config();
 
 const initializeApp = require('./src/app');
 
-const PORT = process.env.PORT || 3002;
+const PORT = process.env.PORT || 8004;
 
 const startServer = async () => {
     try {
