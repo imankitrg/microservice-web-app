@@ -1,6 +1,7 @@
 
 const express = require('express');
 const connectDB = require('./config/db');
+const PRODUCTROUTES = require('./routes/productRoutes')
 
 const app = express();
 
@@ -11,6 +12,8 @@ app.get('/', (req, res) => {
         message: 'Hello from Product Service'
     });
 });
+
+app.use("/api", PRODUCTROUTES)
 
 const initializeApp = async () => {
     await connectDB();
