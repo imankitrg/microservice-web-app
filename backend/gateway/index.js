@@ -1,12 +1,14 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const proxy = require('express-http-proxy');
+const cors = require('cors');
 
 dotenv.config()
 const app = express()
 const port = process.env.PORT || 8001
 
 app.use(express.json())
+app.use(cors())
 
 
 app.get('/', (req, res) => {
