@@ -6,8 +6,8 @@ import useProduct from "@/hooks/useProduct";
 
 export default function DeleteProduct() {
     const {
-        getProduct,
-        deleteProduct,
+        getOne,
+        remove,
         loading,
         error,
     } = useProduct();
@@ -23,7 +23,7 @@ export default function DeleteProduct() {
         setProduct(null);
         setMessage("");
 
-        const result = await getProduct(productId);
+        const result = await getOne(productId);
 
         if (result?.ok) {
             setProduct(result.data.product);
@@ -38,7 +38,7 @@ export default function DeleteProduct() {
 
         if (!confirmDelete) return;
 
-        const result = await deleteProduct(productId);
+        const result = await remove(productId);
 
         if (result?.ok) {
             setProduct(null);

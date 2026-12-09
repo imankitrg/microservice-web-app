@@ -12,7 +12,7 @@ import UpdateProduct from "@/components/productComponents/update";
 const components = {
     create: CreateProduct,
     getall: GetAllProducts,
-    getone: GetOneProduct,
+    // getone: GetOneProduct,
     update: UpdateProduct,
     delete: DeleteProduct,
 };
@@ -20,7 +20,7 @@ const components = {
 const tabs = [
     { id: "create", label: "Create" },
     { id: "getall", label: "Get All" },
-    { id: "getone", label: "Get One" },
+    // { id: "getone", label: "Get One" },
     { id: "update", label: "Update" },
     { id: "delete", label: "Delete" },
 ];
@@ -95,8 +95,8 @@ export default function ProductPage() {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`rounded-lg border px-3 py-3 text-sm font-semibold transition ${activeTab === tab.id
-                                        ? "border-green-500 bg-green-500/15 text-green-400"
-                                        : "border-[#303030] bg-[#1d1d1d] text-gray-300 hover:bg-[#292929]"
+                                    ? "border-green-500 bg-green-500/15 text-green-400"
+                                    : "border-[#303030] bg-[#1d1d1d] text-gray-300 hover:bg-[#292929]"
                                     }`}
                             >
                                 {tab.label}

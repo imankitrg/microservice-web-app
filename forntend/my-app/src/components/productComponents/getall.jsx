@@ -5,13 +5,15 @@ import { useEffect } from "react";
 import useProduct from "@/hooks/useProduct";
 
 export default function GetAllProducts() {
-    const { getAll, loading, response, error } = useProduct();
+    const { getAll, getOne, loading, response, error } = useProduct();
 
     useEffect(() => {
         getAll();
     }, []);
 
     const products = response?.data?.products || [];
+
+    console.log(products?._id);
 
     return (
         <div className="w-full rounded-xl border p-6">
@@ -64,6 +66,14 @@ export default function GetAllProducts() {
                         </p>
 
                         <div className="mt-4 space-y-2 text-sm">
+
+                            <p>
+                                <strong>Product ID:</strong>
+                                <span className="ml-2 break-all text-blue-600">
+                                    {product._id}
+                                </span>
+                            </p>
+
                             <p>
                                 <strong>Price:</strong> ₹{product.price}
                             </p>
@@ -75,6 +85,7 @@ export default function GetAllProducts() {
                             <p>
                                 <strong>Category:</strong> {product.category}
                             </p>
+
                         </div>
                     </div>
                 ))}

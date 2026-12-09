@@ -6,8 +6,8 @@ import useProduct from "@/hooks/useProduct";
 
 export default function UpdateProduct() {
     const {
-        getProduct,
-        updateProduct,
+        getOne,
+        update,
         loading,
         response,
         error,
@@ -33,7 +33,7 @@ export default function UpdateProduct() {
         setMessage("");
         setProductFound(false);
 
-        const result = await getProduct(productId);
+        const result = await getOne(productId);
 
         if (result?.ok) {
             const product = result.data.product;
@@ -64,7 +64,7 @@ export default function UpdateProduct() {
     const handleUpdate = async (e) => {
         e.preventDefault();
 
-        const result = await updateProduct(productId, {
+        const result = await update(productId, {
             ...formData,
             price: Number(formData.price),
             stock: Number(formData.stock),

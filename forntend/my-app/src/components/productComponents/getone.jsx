@@ -11,13 +11,15 @@ export default function GetOneProduct() {
 
     const product = response?.data?.product;
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!productId.trim()) return;
 
-        getOne(productId);
+        await getOne(productId.trim());
     };
+
+
 
     return (
         <div className="w-full max-w-xl rounded-xl border p-6">
