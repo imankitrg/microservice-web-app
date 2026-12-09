@@ -2,28 +2,32 @@
 "use client";
 
 import { useState } from "react";
-import { orderApi } from "@/services/api/orderApi";
+
+import {
+    createOrder,
+    getAllOrders,
+} from "@/services/api/orderApi";
 
 export default function useOrder() {
     const [loading, setLoading] = useState(false);
     const [response, setResponse] = useState(null);
     const [error, setError] = useState(null);
 
-    const request = async (method, endpoint, body = null) => {
+    const handleRequest = async (apiCall) => {
         try {
             setLoading(true);
             setError(null);
             setResponse(null);
 
-            const result = await orderApi(endpoint, {
-                method,
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                ...(body && { body: JSON.stringify(body) }),
-            });
+            const result = await apiCall();
 
             setResponse(result);
+
+            if (!result.ok) {
+                setError(result.data.message);
+                return null;
+            }
+
             return result;
 
         } catch (err) {
@@ -35,15 +39,19 @@ export default function useOrder() {
         }
     };
 
-    const createOrder = (data) =>
-        request("POST", "/create", data);
+    // Create Order
+    const create = (orderData) => {
+        return handleRequest(() => createOrder(orderData));
+    };
 
-    const getOrders = () =>
-        request("GET", "/");
+    // Get All Orders
+    const getAll = () => {
+        return handleRequest(() => getAllOrders());
+    };
 
     return {
-        createOrder,
-        getOrders,
+        create,
+        getAll,
         loading,
         response,
         error,

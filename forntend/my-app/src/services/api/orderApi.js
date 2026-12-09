@@ -1,31 +1,36 @@
 
 const ORDER_API = process.env.NEXT_PUBLIC_ORDER_API;
 
-export const orderApi = async (endpoint, options = {}) => {
-    try {
-        const response = await fetch(`${ORDER_API}${endpoint}`, {
-            ...options,
-            headers: {
-                "Content-Type": "application/json",
-                ...options.headers,
-            },
-        });
+// Create Order
+export const createOrder = async (orderData) => {
+    const response = await fetch(`${ORDER_API}/create`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderData),
+    });
 
-        const data = await response.json();
+    const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(
-                data.message || "Order API request failed"
-            );
-        }
+    return {
+        status: response.status,
+        ok: response.ok,
+        data,
+    };
+};
 
-        return {
-            status: response.status,
-            ok: response.ok,
-            data,
-        };
+// Get All Orders
+export const getAllOrders = async () => {
+    const response = await fetch(`${ORDER_API}/`, {
+        method: "GET",
+    });
 
-    } catch (error) {
-        throw error;
-    }
+    const data = await response.json();
+
+    return {
+        status: response.status,
+        ok: response.ok,
+        data,
+    };
 };
