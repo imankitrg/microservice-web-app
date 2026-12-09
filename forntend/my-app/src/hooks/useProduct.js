@@ -2,60 +2,75 @@
 "use client";
 
 import { useState } from "react";
-import { productApi } from "@/services/api/productApi";
+
+import {
+    createProduct,
+    getallProduct,
+    getoneProduct,
+    updateProduct,
+    deleteProduct,
+} from "@/services/api/productApi";
 
 export default function useProduct() {
     const [loading, setLoading] = useState(false);
     const [response, setResponse] = useState(null);
     const [error, setError] = useState(null);
 
-    const request = async (method, endpoint, body = null) => {
+    const handleRequest = async (apiCall) => {
         try {
             setLoading(true);
             setError(null);
             setResponse(null);
 
-            const result = await productApi(endpoint, {
-                method,
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                ...(body && { body: JSON.stringify(body) }),
-            });
+            const result = await apiCall();
 
             setResponse(result);
-            return result;
 
+            if (!result.ok) {
+                setError(result.data.message);
+                return null;
+            }
+
+            return result;
         } catch (err) {
             setError(err.message);
             return null;
-
         } finally {
             setLoading(false);
         }
     };
 
-    const createProduct = (data) =>
-        request("POST", "/create", data);
+    // Create Product
+    const create = (productData) => {
+        return handleRequest(() => createProduct(productData));
+    };
 
-    const getProducts = () =>
-        request("GET", "/");
+    // Get All Products
+    const getAll = () => {
+        return handleRequest(() => getallProduct());
+    };
 
-    const getProduct = (id) =>
-        request("GET", `/${id}`);
+    // Get Single Product
+    const getOne = (id) => {
+        return handleRequest(() => getoneProduct(id));
+    };
 
-    const updateProduct = (id, data) =>
-        request("PUT", `/${id}`, data);
+    // Update Product
+    const update = (id, productData) => {
+        return handleRequest(() => updateProduct(id, productData));
+    };
 
-    const deleteProduct = (id) =>
-        request("DELETE", `/${id}`);
+    // Delete Product
+    const remove = (id) => {
+        return handleRequest(() => deleteProduct(id));
+    };
 
     return {
-        createProduct,
-        getProducts,
-        getProduct,
-        updateProduct,
-        deleteProduct,
+        create,
+        getAll,
+        getOne,
+        update,
+        remove,
         loading,
         response,
         error,
