@@ -4,19 +4,21 @@ const {
     register,
     login,
     getProfile,
-    updateProfile
+    updateProfile,
+    deleteUser
 } = require("../controllers/authControllers");
+
+const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+// Public Routes
 router.post("/register", register);
 router.post("/login", login);
 
-// Protected routes (middleware required)
-router.get("/profile/:id ", getProfile)
-router.put("/profile", updateProfile);
+// Protected Routes
+router.get("/profile/:id", authMiddleware, getProfile);
+router.put("/profile", authMiddleware, updateProfile);
+router.delete("/delete", authMiddleware, deleteUser);
 
 module.exports = router;
-
-
-
